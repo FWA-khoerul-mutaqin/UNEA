@@ -126,13 +126,20 @@ class ResPartner(models.Model):
             raise UserError(_("Enter a SIREN (9 digits) or a SIRET (14 digits)."))
         try:
             response = requests.get(
-                API_URL, params={"q": identifier, "per_page": 1, "minimal": "false"}, timeout=API_TIMEOUT,
+                API_URL, params={"q": identifier, "per_page": 5, "minimal": "false"}, timeout=API_TIMEOUT,
             )
             response.raise_for_status()
             results = response.json().get("results") or []
         except requests.exceptions.RequestException as error:
             _logger.warning("SIRENE API error for %s: %s", identifier, error)
             raise UserError(_("The French government company API could not be reached: %s", error)) from error
+        if len(identifier) == 14:
+            for result in results:
+                if (result.get("siege") or {}).get("siret") == identifier:
+                    return result
+                for etab in result.get("matching_etablissements") or []:
+                    if etab.get("siret") == identifier:
+                        return result
         for result in results:
             if result.get("siren") == identifier[:9]:
                 return result
@@ -157,20 +164,44 @@ class ResPartner(models.Model):
     @api.model
     def _cds_fr_values_from_result(self, result, siret=None):
         """Map an API result to contact values. ``siret`` selects a given establishment."""
-        establishment = result.get("siege") or {}
-        if siret and establishment.get("siret") != siret:
-            establishment = next(
-                (e for e in result.get("matching_etablissements") or [] if e.get("siret") == siret), establishment)
+        siege = result.get("siege") or {}
+        matching = result.get("matching_etablissements") or []
+        if siret:
+            if siege.get("siret") == siret:
+                establishment = siege
+            else:
+                establishment = next((e for e in matching if e.get("siret") == siret), None)
+                if not establishment:
+                    raise UserError(_("Establishment SIRET %s was not found in SIRENE API results.", siret))
+        else:
+            establishment = siege
+
         complements = result.get("complements") or {}
+        street2 = (establishment.get("complement_adresse") or "").strip()
+        cp = (establishment.get("code_postal") or "").strip()
+        city = (establishment.get("libelle_commune") or "").strip()
+
         street = " ".join(filter(None, [
             establishment.get("numero_voie"), establishment.get("indice_repetition"),
-            establishment.get("type_voie"), establishment.get("libelle_voie")]))
+            establishment.get("type_voie"), establishment.get("libelle_voie")])).strip()
+
+        # Fallback ke field 'adresse' (untuk cabang sekunder yang tidak punya numero_voie/libelle_voie)
+        if not street and establishment.get("adresse"):
+            raw_addr = establishment.get("adresse").strip()
+            if street2 and raw_addr.upper().startswith(street2.upper()):
+                raw_addr = raw_addr[len(street2):].strip(" ,")
+            if cp and cp in raw_addr:
+                raw_addr = raw_addr.split(cp)[0].strip(" ,")
+            elif city and raw_addr.upper().endswith(city.upper()):
+                raw_addr = raw_addr[:-len(city)].strip(" ,")
+            street = raw_addr
+
         vals = {
             "name": result.get("nom_raison_sociale") or result.get("nom_complet"),
             "street": street or False,
-            "street2": establishment.get("complement_adresse") or False,
-            "zip": establishment.get("code_postal") or False,
-            "city": establishment.get("libelle_commune") or False,
+            "street2": street2 or False,
+            "zip": cp or False,
+            "city": city or False,
             "country_id": self.env.ref("base.fr").id,
             "l10n_fr_siren": result.get("siren"),
             "l10n_fr_siret": establishment.get("siret") or siret or False,
@@ -221,9 +252,15 @@ class ResPartner(models.Model):
 
     def _cds_fr_identifier(self):
         self.ensure_one()
-        for value in (self.l10n_fr_siret, self.l10n_fr_siren):
-            if _digits(value) and len(_digits(value)) in (9, 14):
-                return _digits(value)
+        for value in (
+            self.l10n_fr_siret,
+            self._get_additional_identifier("FR_SIRET") if hasattr(self, "_get_additional_identifier") else False,
+            self.l10n_fr_siren,
+            self._get_additional_identifier("FR_SIREN") if hasattr(self, "_get_additional_identifier") else False,
+        ):
+            digits = _digits(value)
+            if digits and len(digits) in (9, 14):
+                return digits
         vat = _digits(self.vat or "")
         if (self.vat or "").upper().startswith("FR") and len(vat) == 11:
             return vat[2:]
@@ -243,6 +280,9 @@ class ResPartner(models.Model):
                 vals.pop("name", None)
             partner._cds_fr_keep_vat(vals)
             partner._cds_fr_keep_shortname(vals)
+            for addr_field in ("street", "street2", "zip", "city"):
+                if not vals.get(addr_field) and partner[addr_field]:
+                    vals.pop(addr_field, None)
             vals.update(cds_fr_sirene_to_update=False, cds_fr_sirene_error=False)
             partner.write(vals)
         return True
