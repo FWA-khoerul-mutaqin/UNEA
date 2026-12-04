@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_cds_fr_update_from_sirene" model="ir.actions.server">
+        <field name="name">Update from SIRENE</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[(4, ref('base.group_partner_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_cds_fr_update_from_sirene()</field>
+    </record>
+
+    <record id="action_cds_fetch_logo" model="ir.actions.server">
+        <field name="name">Fetch logo from website</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[(4, ref('base.group_partner_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_cds_fetch_logo()</field>
+    </record>
+
+    <record id="ir_cron_cds_fr_update_from_sirene" model="ir.cron">
+        <field name="name">France: update the queued contacts from SIRENE and fetch their logos</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_cds_fr_update_from_sirene()</field>
+        <field name="interval_number">10</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

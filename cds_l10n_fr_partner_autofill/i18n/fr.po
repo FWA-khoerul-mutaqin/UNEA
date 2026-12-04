@@ -1,0 +1,1013 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* cds_l10n_fr_partner_autofill
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261015\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-24 20:45+0000\n"
+"PO-Revision-Date: 2026-11-24 20:45+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.module.module,description:base.module_cds_l10n_fr_partner_autofill
+msgid ""
+"\n"
+"Free replacement of the IAP partner autocomplete for French companies.\n"
+"\n"
+"Enter a SIREN (9 digits) or a SIRET (14 digits) on a contact and click \"Fill from SIRENE\"\n"
+"(or type it on a new contact): the contact is filled from\n"
+"https://recherche-entreprises.api.gouv.fr (open data, no API key, no credits):\n"
+"\n"
+"* legal name, acronym, address of the head office or of the given establishment,\n"
+"  coordinates, VAT number, SIREN / SIRET (fields of l10n_fr_account),\n"
+"* APE / NAF code (NAF 2008 and NAF 2025), legal form, creation date, headcount range,\n"
+"  administrative status, INSEE city code, EPCI, collective agreements (IDCC),\n"
+"  social economy flags (ESS, SIAE type, RNA number).\n"
+"\n"
+"Update of existing contacts (V2):\n"
+"\n"
+"* \"Update from SIRENE\" (Action menu of the contact list and form): official name, address,\n"
+"  VAT number, APE... refreshed from the SIRET / SIREN; the usual name is kept as short name\n"
+"  when the CLuedoo module Partner Short Name (fal_partner_short_name) is installed;\n"
+"  large selections are queued and updated by a scheduled action (API limit: 7 calls/s),\n"
+"* the VAT number is computed from the SIREN (the open API does not give it), also when a\n"
+"  SIRET is typed; a French VAT number of another SIREN is corrected,\n"
+"* \"Fetch logo from website\" (Action menu): the logo of the company is taken from its\n"
+"  website (logo image, icons of the home page), as SIRENE gives no logo.\n"
+"\n"
+"Also (replaces the BGE module cds_fr_zip_city_geo_api):\n"
+"\n"
+"* city, INSEE code, EPCI, department and region from the zip code (geo.api.gouv.fr),\n"
+"  with a proposal wizard when several communes share the zip code.\n"
+"\n"
+"Options in Settings > General Settings > France - company data:\n"
+"\n"
+"* Detailed info (France sheet, free): legal category, APE, headcount, EPCI, IDCC, ESS,\n"
+"  legal status and BODACC announcements (collective proceedings, striking off, accounts filing).\n"
+"* Financial info (Finance section of the France sheet, free): turnover and net result per year.\n"
+"* INPI public documents (free INPI account): list and download deeds and annual accounts.\n"
+msgstr ""
+"\n"
+"Remplacement gratuit de l'autocomplétion IAP pour les sociétés françaises.\n"
+"\n"
+"Saisissez un SIREN (9 chiffres), un SIRET (14 chiffres) ou un numéro de TVA français sur un contact\n"
+"(ou cliquez sur « Remplir depuis SIRENE ») : le contact est rempli depuis\n"
+"https://recherche-entreprises.api.gouv.fr (open data, sans clé d'API, sans crédit) :\n"
+"\n"
+"* raison sociale, sigle, adresse du siège ou de l'établissement indiqué,\n"
+"  coordonnées, numéro de TVA, SIREN / SIRET,\n"
+"* code APE / NAF (NAF 2008 et NAF 2025), forme juridique, date de création, tranche d'effectif,\n"
+"  statut administratif, code INSEE de la commune, EPCI, conventions collectives (IDCC),\n"
+"  économie sociale (ESS, type de SIAE, numéro RNA).\n"
+"\n"
+"Remplace aussi le module BGE cds_fr_zip_city_geo_api :\n"
+"\n"
+"* ville, code INSEE, EPCI, département et région à partir du code postal (geo.api.gouv.fr),\n"
+"  avec un assistant de choix quand plusieurs communes partagent le code postal.\n"
+"\n"
+"Options dans Paramètres > Paramètres généraux > France - données des sociétés :\n"
+"\n"
+"* Infos détaillées (onglet France, gratuit) : catégorie juridique, APE, effectif, EPCI, IDCC, ESS,\n"
+"  statut légal et annonces BODACC (procédures collectives, radiation, dépôt des comptes).\n"
+"* Infos financières (section Finance de l'onglet France, gratuit) : chiffre d'affaires et résultat net par année.\n"
+"* Documents publics INPI (compte INPI gratuit) : liste des actes et comptes annuels, à joindre au contact\n"
+"  ou à télécharger.\n"
+
+#. module: cds_l10n_fr_partner_autofill
+#. odoo-python
+#: code:addons/cds_l10n_fr_partner_autofill/models/res_partner.py:0
+msgid "%(done)s contact(s) updated from SIRENE, %(errors)s error(s)."
+msgstr "%(done)s contact(s) mis à jour depuis SIRENE, %(errors)s erreur(s)."
+
+#. module: cds_l10n_fr_partner_autofill
+#. odoo-python
+#: code:addons/cds_l10n_fr_partner_autofill/models/res_partner_logo.py:0
+msgid "%(done)s logo(s) found out of %(n)s contact(s)."
+msgstr "%(done)s logo(s) trouvé(s) sur %(n)s contact(s)."
+
+#. module: cds_l10n_fr_partner_autofill
+#. odoo-python
+#: code:addons/cds_l10n_fr_partner_autofill/models/res_partner_logo.py:0
+msgid "%(n)s more queued for the scheduled action."
+msgstr "%(n)s autre(s) en file d'attente pour l'action planifiée."
+
+#. module: cds_l10n_fr_partner_autofill
+#. odoo-python
+#: code:addons/cds_l10n_fr_partner_autofill/models/res_partner.py:0
+msgid ""
+"%(n)s more queued: the scheduled action updates them in the next minutes."
+msgstr ""
+"%(n)s autre(s) en file d'attente : l'action planifiée les met à jour dans "
+"les prochaines minutes."
+
+#. module: cds_l10n_fr_partner_autofill
+#. odoo-python
+#: code:addons/cds_l10n_fr_partner_autofill/models/res_partner_logo.py:0
+msgid "%(n)s skipped (no website or logo already set)."
+msgstr "%(n)s ignoré(s) (pas de site web ou logo déjà présent)."
+
+#. module: cds_l10n_fr_partner_autofill
+#. odoo-python
+#: code:addons/cds_l10n_fr_partner_autofill/models/res_partner.py:0
+msgid "%(n)s skipped (person or no SIREN / SIRET)."
+msgstr "%(n)s ignoré(s) (personne ou pas de SIREN / SIRET)."
+
+#. module: cds_l10n_fr_partner_autofill
+#. odoo-python
+#: code:addons/cds_l10n_fr_partner_autofill/models/cds_fr_partner_data.py:0
+msgid "%s - no collective proceeding in BODACC"
+msgstr "%s - aucune procédure collective au BODACC"
+
+#. module: cds_l10n_fr_partner_autofill
+#. odoo-python
+#: code:addons/cds_l10n_fr_partner_autofill/models/cds_fr_partner_data.py:0
+msgid "%s has no SIREN."
+msgstr "%s n'a pas de SIREN."
+
+#. module: cds_l10n_fr_partner_autofill
+#: model_terms:ir.ui.view,arch_db:cds_l10n_fr_partner_autofill.view_cds_fr_city_proposal_wizard_form
+msgid ""
+".\n"
+"                    Pick the right one:"
+msgstr ""
+".\n"
+"                    Choisissez la bonne :"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields.selection,name:cds_l10n_fr_partner_autofill.selection__res_partner__cds_fr_headcount_range__00
+msgid "0 employee"
+msgstr "0 salarié"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields.selection,name:cds_l10n_fr_partner_autofill.selection__res_partner__cds_fr_headcount_range__53
+msgid "10,000 or more"
+msgstr "10 000 ou plus"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model_terms:ir.ui.view,arch_db:cds_l10n_fr_partner_autofill.cds_l10n_fr_view_partner_form
+msgid "14 digits"
+msgstr "14 chiffres"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model_terms:ir.ui.view,arch_db:cds_l10n_fr_partner_autofill.cds_l10n_fr_view_partner_form
+msgid "9 digits"
+msgstr "9 chiffres"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_ape_code
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_ape_code
+msgid "APE / NAF code (2008)"
+msgstr "Code APE / NAF (2008)"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields.selection,name:cds_l10n_fr_partner_autofill.selection__res_partner__cds_fr_state__a
+msgid "Active"
+msgstr "Actif"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model_terms:ir.ui.view,arch_db:cds_l10n_fr_partner_autofill.cds_l10n_fr_res_config_settings_view_form
+msgid "Always active."
+msgstr "Toujours actif."
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields.selection,name:cds_l10n_fr_partner_autofill.selection__cds_fr_partner_document__kind__bilan
+msgid "Annual accounts"
+msgstr "Comptes annuels"
+
+#. module: cds_l10n_fr_partner_autofill
+#. odoo-python
+#: code:addons/cds_l10n_fr_partner_autofill/models/cds_fr_partner_data.py:0
+msgid "Annual accounts %s"
+msgstr "Comptes annuels %s"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model_terms:ir.ui.view,arch_db:cds_l10n_fr_partner_autofill.cds_l10n_fr_view_partner_form
+msgid "Attach"
+msgstr "Joindre"
+
+#. module: cds_l10n_fr_partner_autofill
+#. odoo-python
+#: code:addons/cds_l10n_fr_partner_autofill/models/cds_fr_partner_data.py:0
+msgid "Attached to the contact."
+msgstr "Joint au contact."
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_document__attachment_id
+#: model_terms:ir.ui.view,arch_db:cds_l10n_fr_partner_autofill.cds_l10n_fr_view_partner_form
+msgid "Attachment"
+msgstr "Pièce jointe"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model_terms:ir.ui.view,arch_db:cds_l10n_fr_partner_autofill.cds_l10n_fr_view_partner_form
+msgid "BODACC"
+msgstr "BODACC"
+
+#. module: cds_l10n_fr_partner_autofill
+#. odoo-python
+#: code:addons/cds_l10n_fr_partner_autofill/models/cds_fr_partner_data.py:0
+msgid "BODACC could not be reached: %s"
+msgstr "Le BODACC est injoignable : %s"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model_terms:ir.ui.view,arch_db:cds_l10n_fr_partner_autofill.view_cds_fr_city_proposal_wizard_form
+msgid "Cancel"
+msgstr "Annuler"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_detailed_enabled
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_detailed_enabled
+msgid "Cds Fr Detailed Enabled"
+msgstr "Infos détaillées activées"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_financial_enabled
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_financial_enabled
+msgid "Cds Fr Financial Enabled"
+msgstr "Infos financières activées"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_inpi_enabled
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_inpi_enabled
+msgid "Cds Fr Inpi Enabled"
+msgstr "Documents INPI activés"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_city_proposal_wizard_line__name
+#: model_terms:ir.ui.view,arch_db:cds_l10n_fr_partner_autofill.view_cds_fr_city_proposal_wizard_form
+msgid "City"
+msgstr "Ville"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_city_proposal_wizard__line_ids
+msgid "City Proposals"
+msgstr "Propositions de villes"
+
+#. module: cds_l10n_fr_partner_autofill
+#. odoo-python
+#: code:addons/cds_l10n_fr_partner_autofill/models/res_partner_geo.py:0
+msgid "City suggestion from zip code is only available for France."
+msgstr ""
+"La suggestion de ville à partir du code postal n'est disponible que pour la "
+"France."
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields.selection,name:cds_l10n_fr_partner_autofill.selection__res_partner__cds_fr_state__c
+msgid "Closed"
+msgstr "Fermé"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,help:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_ape_code_naf25
+#: model:ir.model.fields,help:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_ape_code_naf25
+msgid "Code of the NAF 2025 nomenclature (in force on 01/01/2027)."
+msgstr "Code de la nomenclature NAF 2025 (en vigueur au 01/01/2027)."
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_idcc
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_idcc
+msgid "Collective agreements (IDCC)"
+msgstr "Conventions collectives (IDCC)"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model_terms:ir.ui.view,arch_db:cds_l10n_fr_partner_autofill.cds_l10n_fr_view_partner_form
+msgid "Company"
+msgstr "Société"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model,name:cds_l10n_fr_partner_autofill.model_res_config_settings
+msgid "Config Settings"
+msgstr "Paramètres de configuration"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model,name:cds_l10n_fr_partner_autofill.model_res_partner
+msgid "Contact"
+msgstr "Contact"
+
+#. module: cds_l10n_fr_partner_autofill
+#. odoo-python
+#: code:addons/cds_l10n_fr_partner_autofill/models/res_partner_geo.py:0
+msgid "Could not reach geo.api.gouv.fr: %s"
+msgstr "geo.api.gouv.fr est injoignable : %s"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_city_proposal_wizard__create_uid
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_city_proposal_wizard_line__create_uid
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_document__create_uid
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_financial__create_uid
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_legal_event__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_city_proposal_wizard__create_date
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_city_proposal_wizard_line__create_date
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_document__create_date
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_financial__create_date
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_legal_event__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_creation_date
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_creation_date
+msgid "Creation date (SIRENE)"
+msgstr "Date de création (SIRENE)"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_financial__currency_id
+msgid "Currency"
+msgstr "Devise"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_legal_event__date
+msgid "Date"
+msgstr "Date"
+
+#. module: cds_l10n_fr_partner_autofill
+#. odoo-python
+#: code:addons/cds_l10n_fr_partner_autofill/models/cds_fr_partner_data.py:0
+#: model:ir.model.fields.selection,name:cds_l10n_fr_partner_autofill.selection__cds_fr_partner_document__kind__acte
+msgid "Deed"
+msgstr "Acte"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_department
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_department
+msgid "Department"
+msgstr "Département"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_legal_event__detail
+msgid "Detail"
+msgstr "Détail"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_config_settings__cds_fr_detailed_info
+msgid "Detailed info (France sheet)"
+msgstr "Infos détaillées (onglet France)"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_city_proposal_wizard__display_name
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_city_proposal_wizard_line__display_name
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_document__display_name
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_financial__display_name
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_legal_event__display_name
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_document__name
+msgid "Document"
+msgstr "Document"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model_terms:ir.ui.view,arch_db:cds_l10n_fr_partner_autofill.cds_l10n_fr_view_partner_form
+msgid "Download"
+msgstr "Télécharger"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_city_proposal_wizard_line__epci_name
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_epci_name
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_epci_name
+#: model_terms:ir.ui.view,arch_db:cds_l10n_fr_partner_autofill.view_cds_fr_city_proposal_wizard_form
+msgid "EPCI"
+msgstr "EPCI"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_epci
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_epci
+msgid "EPCI (SIREN)"
+msgstr "EPCI (SIREN)"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_city_proposal_wizard_line__epci_code
+msgid "EPCI code"
+msgstr "Code EPCI"
+
+#. module: cds_l10n_fr_partner_autofill
+#. odoo-python
+#: code:addons/cds_l10n_fr_partner_autofill/models/cds_fr_partner_data.py:0
+msgid "Enable 'INPI public documents' in the settings first."
+msgstr "Activez d'abord « Documents publics INPI » dans les paramètres."
+
+#. module: cds_l10n_fr_partner_autofill
+#. odoo-python
+#: code:addons/cds_l10n_fr_partner_autofill/models/res_partner.py:0
+msgid "Enter a SIREN (9 digits) or a SIRET (14 digits)."
+msgstr "Saisissez un SIREN (9 chiffres) ou un SIRET (14 chiffres)."
+
+#. module: cds_l10n_fr_partner_autofill
+#. odoo-python
+#: code:addons/cds_l10n_fr_partner_autofill/models/res_partner.py:0
+msgid "Enter a SIREN or a SIRET first."
+msgstr "Saisissez d'abord un SIREN ou un SIRET."
+
+#. module: cds_l10n_fr_partner_autofill
+#: model_terms:ir.ui.view,arch_db:cds_l10n_fr_partner_autofill.cds_l10n_fr_view_partner_form
+msgid "Fetch INPI documents"
+msgstr "Récupérer les documents INPI"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.actions.server,name:cds_l10n_fr_partner_autofill.action_cds_fetch_logo
+msgid "Fetch logo from website"
+msgstr "Récupérer le logo depuis le site web"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_document__date
+msgid "Filing date"
+msgstr "Date de dépôt"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model_terms:ir.ui.view,arch_db:cds_l10n_fr_partner_autofill.cds_l10n_fr_view_partner_form
+msgid "Fill from SIRENE"
+msgstr "Remplir depuis SIRENE"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_sirene_date
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_sirene_date
+msgid "Filled from SIRENE on"
+msgstr "Rempli depuis SIRENE le"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model_terms:ir.ui.view,arch_db:cds_l10n_fr_partner_autofill.cds_l10n_fr_view_partner_form
+msgid "Finance"
+msgstr "Finances"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,help:cds_l10n_fr_partner_autofill.field_res_config_settings__cds_fr_financial_data
+msgid ""
+"Finance section of the France sheet: turnover and net result per year (API "
+"Recherche d'entreprises, companies publishing their accounts). Free."
+msgstr ""
+"Section Finance de l'onglet France : chiffre d'affaires et résultat net par "
+"année (API Recherche d'entreprises, sociétés publiant leurs comptes). "
+"Gratuit."
+
+#. module: cds_l10n_fr_partner_autofill
+#: model_terms:ir.ui.view,arch_db:cds_l10n_fr_partner_autofill.cds_l10n_fr_res_config_settings_view_form
+msgid ""
+"Finance section of the France sheet: turnover and net result per year "
+"(companies publishing their accounts). Free."
+msgstr ""
+"Section Finance de l'onglet France : chiffre d'affaires et résultat net par "
+"année (sociétés publiant leurs comptes). Gratuit."
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_financial_ids
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_financial_ids
+msgid "Financial data"
+msgstr "Données financières"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_config_settings__cds_fr_financial_data
+msgid "Financial info"
+msgstr "Infos financières"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_last_financial_year
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_last_financial_year
+msgid "Financial year"
+msgstr "Exercice"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model_terms:ir.ui.view,arch_db:cds_l10n_fr_partner_autofill.cds_l10n_fr_view_partner_form
+msgid "France (SIRENE)"
+msgstr "France (SIRENE)"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.module.module,shortdesc:base.module_cds_l10n_fr_partner_autofill
+msgid ""
+"France - Company autofill from SIREN / SIRET (API Recherche d'entreprises)"
+msgstr ""
+"France - Remplissage automatique des sociétés par SIREN / SIRET (API "
+"Recherche d'entreprises)"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model_terms:ir.ui.view,arch_db:cds_l10n_fr_partner_autofill.cds_l10n_fr_res_config_settings_view_form
+msgid "France - company data"
+msgstr "France - données des sociétés"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model,name:cds_l10n_fr_partner_autofill.model_cds_fr_city_proposal_wizard_line
+msgid "France City Proposal Line"
+msgstr "Ligne de proposition de ville (France)"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model,name:cds_l10n_fr_partner_autofill.model_cds_fr_city_proposal_wizard
+msgid "France City Proposal from Zip Code (geo.api.gouv.fr)"
+msgstr "Proposition de ville à partir du code postal (geo.api.gouv.fr)"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,help:cds_l10n_fr_partner_autofill.field_res_config_settings__cds_fr_detailed_info
+msgid ""
+"France sheet on the contact: legal category, APE, creation date, headcount "
+"range, EPCI, collective agreements, social economy, and legal status from "
+"the BODACC (collective proceedings, striking off, accounts filing). Free."
+msgstr ""
+"Onglet France sur le contact : catégorie juridique, APE, date de création, "
+"tranche d'effectif, EPCI, conventions collectives, économie sociale et "
+"statut légal issu du BODACC (procédures collectives, radiation, dépôt des "
+"comptes). Gratuit."
+
+#. module: cds_l10n_fr_partner_autofill
+#: model_terms:ir.ui.view,arch_db:cds_l10n_fr_partner_autofill.cds_l10n_fr_res_config_settings_view_form
+msgid ""
+"France sheet on the contact: legal category, APE, creation date, headcount "
+"range, EPCI, collective agreements, social economy, and legal status from "
+"the BODACC. Free."
+msgstr ""
+"Onglet France sur le contact : catégorie juridique, APE, date de création, "
+"tranche d'effectif, EPCI, conventions collectives, économie sociale et "
+"statut légal issu du BODACC. Gratuit."
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.actions.server,name:cds_l10n_fr_partner_autofill.ir_cron_cds_fr_update_from_sirene_ir_actions_server
+msgid "France: update the queued contacts from SIRENE and fetch their logos"
+msgstr ""
+"France : mettre à jour depuis SIRENE les contacts en attente et récupérer "
+"leurs logos"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model,name:cds_l10n_fr_partner_autofill.model_cds_fr_partner_legal_event
+msgid "French company - legal announcement (BODACC)"
+msgstr "Société française - annonce légale (BODACC)"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model,name:cds_l10n_fr_partner_autofill.model_cds_fr_partner_document
+msgid "French company - public document filed at the INPI"
+msgstr "Société française - document public déposé à l'INPI"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model,name:cds_l10n_fr_partner_autofill.model_cds_fr_partner_financial
+msgid "French company - yearly financial data"
+msgstr "Société française - données financières annuelles"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model_terms:ir.ui.view,arch_db:cds_l10n_fr_partner_autofill.cds_l10n_fr_view_partner_form
+msgid "Headcount and territory"
+msgstr "Effectif et territoire"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_headcount_range
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_headcount_range
+msgid "Headcount range"
+msgstr "Tranche d'effectif"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_headcount_year
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_headcount_year
+msgid "Headcount year"
+msgstr "Année de l'effectif"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_city_proposal_wizard__id
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_city_proposal_wizard_line__id
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_document__id
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_financial__id
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_legal_event__id
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_config_settings__id
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__id
+msgid "ID"
+msgstr "ID"
+
+#. module: cds_l10n_fr_partner_autofill
+#. odoo-python
+#: code:addons/cds_l10n_fr_partner_autofill/models/cds_fr_partner_data.py:0
+msgid "INPI could not be reached: %s"
+msgstr "L'INPI est injoignable : %s"
+
+#. module: cds_l10n_fr_partner_autofill
+#. odoo-python
+#: code:addons/cds_l10n_fr_partner_autofill/models/cds_fr_partner_data.py:0
+msgid "INPI download failed: %s"
+msgstr "Échec du téléchargement INPI : %s"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_document__inpi_id
+msgid "INPI id"
+msgstr "Identifiant INPI"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_config_settings__cds_fr_inpi_username
+msgid "INPI login"
+msgstr "Identifiant INPI"
+
+#. module: cds_l10n_fr_partner_autofill
+#. odoo-python
+#: code:addons/cds_l10n_fr_partner_autofill/models/cds_fr_partner_data.py:0
+msgid "INPI login failed: %s"
+msgstr "Échec de la connexion INPI : %s"
+
+#. module: cds_l10n_fr_partner_autofill
+#. odoo-python
+#: code:addons/cds_l10n_fr_partner_autofill/models/cds_fr_partner_data.py:0
+msgid "INPI login failed: no token returned."
+msgstr "Échec de la connexion INPI : aucun jeton renvoyé."
+
+#. module: cds_l10n_fr_partner_autofill
+#. odoo-python
+#: code:addons/cds_l10n_fr_partner_autofill/models/cds_fr_partner_data.py:0
+msgid ""
+"INPI login refused (%(message)s). Check the login / password in the "
+"settings, and that this data.inpi.fr account has been granted access to the "
+"RNE API (request it on data.inpi.fr, 'Accès API' / 'Demande d'accès au "
+"RNE')."
+msgstr ""
+"Connexion INPI refusée (%(message)s). Vérifiez l'identifiant et le mot de "
+"passe dans les paramètres, et que ce compte data.inpi.fr a bien l'accès à "
+"l'API RNE (à demander sur data.inpi.fr, « Accès API » / « Demande d'accès au"
+" RNE »)."
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_config_settings__cds_fr_inpi_password
+msgid "INPI password"
+msgstr "Mot de passe INPI"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_config_settings__cds_fr_inpi_documents
+msgid "INPI public documents"
+msgstr "Documents publics INPI"
+
+#. module: cds_l10n_fr_partner_autofill
+#. odoo-python
+#: code:addons/cds_l10n_fr_partner_autofill/models/cds_fr_partner_data.py:0
+msgid "INPI request failed: %s"
+msgstr "Échec de la requête INPI : %s"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_city_proposal_wizard_line__insee_code
+#: model_terms:ir.ui.view,arch_db:cds_l10n_fr_partner_autofill.view_cds_fr_city_proposal_wizard_form
+msgid "INSEE Code"
+msgstr "Code INSEE"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_insee_city_code
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_insee_city_code
+msgid "INSEE city code"
+msgstr "Code INSEE de la commune"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_legal_form_code
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_legal_form_code
+msgid "INSEE legal category"
+msgstr "Catégorie juridique INSEE"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,help:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_epci
+#: model:ir.model.fields,help:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_epci
+msgid "Intercommunality the establishment belongs to."
+msgstr "Intercommunalité à laquelle appartient l'établissement."
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_document__kind
+msgid "Kind"
+msgstr "Nature"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_sirene_error
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_sirene_error
+msgid "Last SIRENE update error"
+msgstr "Dernière erreur de mise à jour SIRENE"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_city_proposal_wizard__write_uid
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_city_proposal_wizard_line__write_uid
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_document__write_uid
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_financial__write_uid
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_legal_event__write_uid
+msgid "Last Updated by"
+msgstr "Dernière mise à jour par"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_city_proposal_wizard__write_date
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_city_proposal_wizard_line__write_date
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_document__write_date
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_financial__write_date
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_legal_event__write_date
+msgid "Last Updated on"
+msgstr "Dernière mise à jour le"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_last_accounts_filing
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_last_accounts_filing
+msgid "Last accounts filing"
+msgstr "Dernier dépôt des comptes"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_last_net_result
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_last_net_result
+msgid "Last net result"
+msgstr "Dernier résultat net"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_last_turnover
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_last_turnover
+msgid "Last turnover"
+msgstr "Dernier chiffre d'affaires"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_legal_event_ids
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_legal_event_ids
+msgid "Legal announcements"
+msgstr "Annonces légales"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_legal_form
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_legal_form
+msgid "Legal category"
+msgstr "Catégorie juridique"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_legal_status
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_legal_status
+msgid "Legal status"
+msgstr "Statut légal"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model_terms:ir.ui.view,arch_db:cds_l10n_fr_partner_autofill.cds_l10n_fr_view_partner_form
+msgid "Legal status (BODACC)"
+msgstr "Statut légal (BODACC)"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_legal_event__url
+msgid "Link"
+msgstr "Lien"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model_terms:ir.ui.view,arch_db:cds_l10n_fr_partner_autofill.cds_l10n_fr_res_config_settings_view_form
+msgid ""
+"List and download the deeds and annual accounts filed at the INPI. Requires "
+"a free account on data.inpi.fr."
+msgstr ""
+"Lister et télécharger les actes et comptes annuels déposés à l'INPI. "
+"Nécessite un compte gratuit sur data.inpi.fr."
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,help:cds_l10n_fr_partner_autofill.field_res_config_settings__cds_fr_inpi_documents
+msgid ""
+"List and download the public documents filed at the INPI (deeds, annual "
+"accounts). Requires a free account on data.inpi.fr."
+msgstr ""
+"Lister et télécharger les documents publics déposés à l'INPI (actes, comptes"
+" annuels). Nécessite un compte gratuit sur data.inpi.fr."
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__cds_logo_to_fetch
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_users__cds_logo_to_fetch
+msgid "Logo fetch pending"
+msgstr "Logo à récupérer"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__cds_logo_source
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_users__cds_logo_source
+msgid "Logo source"
+msgstr "Source du logo"
+
+#. module: cds_l10n_fr_partner_autofill
+#. odoo-python
+#: code:addons/cds_l10n_fr_partner_autofill/models/res_partner_logo.py:0
+msgid "Logos from websites"
+msgstr "Logos depuis les sites web"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_ape_code_naf25
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_ape_code_naf25
+msgid "NAF 2025 code"
+msgstr "Code NAF 2025"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_financial__net_result
+msgid "Net result"
+msgstr "Résultat net"
+
+#. module: cds_l10n_fr_partner_autofill
+#. odoo-python
+#: code:addons/cds_l10n_fr_partner_autofill/models/res_partner.py:0
+msgid "No SIREN / SIRET"
+msgstr "Pas de SIREN / SIRET"
+
+#. module: cds_l10n_fr_partner_autofill
+#. odoo-python
+#: code:addons/cds_l10n_fr_partner_autofill/models/res_partner_geo.py:0
+msgid "No city found on geo.api.gouv.fr for zip code %s."
+msgstr "Aucune ville trouvée sur geo.api.gouv.fr pour le code postal %s."
+
+#. module: cds_l10n_fr_partner_autofill
+#. odoo-python
+#: code:addons/cds_l10n_fr_partner_autofill/models/res_partner.py:0
+msgid "No company found in SIRENE for %s."
+msgstr "Aucune société trouvée dans SIRENE pour %s."
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields.selection,name:cds_l10n_fr_partner_autofill.selection__res_partner__cds_fr_headcount_range__nn
+msgid "Non-employer"
+msgstr "Non employeur"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_city_proposal_wizard__partner_id
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_document__partner_id
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_financial__partner_id
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_legal_event__partner_id
+msgid "Partner"
+msgstr "Partenaire"
+
+#. module: cds_l10n_fr_partner_autofill
+#. odoo-python
+#: code:addons/cds_l10n_fr_partner_autofill/models/res_partner_geo.py:0
+msgid "Please set a zip code first."
+msgstr "Renseignez d'abord un code postal."
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_document_ids
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_document_ids
+#: model_terms:ir.ui.view,arch_db:cds_l10n_fr_partner_autofill.cds_l10n_fr_view_partner_form
+msgid "Public documents (INPI)"
+msgstr "Documents publics (INPI)"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,help:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_sirene_to_update
+#: model:ir.model.fields,help:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_sirene_to_update
+msgid "Queued for the scheduled update from SIRENE."
+msgstr "En attente de la mise à jour planifiée depuis SIRENE."
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_rna
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_rna
+msgid "RNA (association number)"
+msgstr "RNA (numéro d'association)"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model_terms:ir.ui.view,arch_db:cds_l10n_fr_partner_autofill.cds_l10n_fr_view_partner_form
+msgid "Refresh legal status"
+msgstr "Actualiser le statut légal"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_region
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_region
+msgid "Region (INSEE)"
+msgstr "Région (INSEE)"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_siae_type
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_siae_type
+msgid "SIAE type"
+msgstr "Type de SIAE"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model_terms:ir.ui.view,arch_db:cds_l10n_fr_partner_autofill.cds_l10n_fr_view_partner_form
+msgid "SIREN"
+msgstr "SIREN"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model_terms:ir.ui.view,arch_db:cds_l10n_fr_partner_autofill.cds_l10n_fr_res_config_settings_view_form
+msgid ""
+"SIREN / SIRET / VAT autofill and company name suggestions from the free "
+"government API (no IAP credit for France). City and EPCI from the zip code."
+msgstr ""
+"Remplissage automatique par SIREN / SIRET / TVA et suggestions de noms de "
+"sociétés depuis l'API gratuite de l'État (aucun crédit IAP pour la France). "
+"Ville et EPCI à partir du code postal."
+
+#. module: cds_l10n_fr_partner_autofill
+#: model_terms:ir.ui.view,arch_db:cds_l10n_fr_partner_autofill.cds_l10n_fr_res_config_settings_view_form
+msgid "SIRENE autofill"
+msgstr "Remplissage automatique SIRENE"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_state
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_state
+msgid "SIRENE status"
+msgstr "Statut SIRENE"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,help:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_legal_status
+#: model:ir.model.fields,help:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_legal_status
+msgid ""
+"SIRENE status completed with the last BODACC collective proceeding or "
+"striking off."
+msgstr ""
+"Statut SIRENE complété par la dernière procédure collective ou radiation "
+"publiée au BODACC."
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_sirene_to_update
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_sirene_to_update
+msgid "SIRENE update pending"
+msgstr "Mise à jour SIRENE en attente"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model_terms:ir.ui.view,arch_db:cds_l10n_fr_partner_autofill.cds_l10n_fr_view_partner_form
+msgid "SIRET"
+msgstr "SIRET"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model_terms:ir.ui.view,arch_db:cds_l10n_fr_partner_autofill.view_cds_fr_city_proposal_wizard_form
+msgid "Select"
+msgstr "Sélectionner"
+
+#. module: cds_l10n_fr_partner_autofill
+#. odoo-python
+#: code:addons/cds_l10n_fr_partner_autofill/models/res_partner_geo.py:0
+#: model_terms:ir.ui.view,arch_db:cds_l10n_fr_partner_autofill.view_cds_fr_city_proposal_wizard_form
+msgid "Select City"
+msgstr "Choisir la ville"
+
+#. module: cds_l10n_fr_partner_autofill
+#. odoo-python
+#: code:addons/cds_l10n_fr_partner_autofill/models/cds_fr_partner_data.py:0
+msgid "Set the INPI login and password in the settings."
+msgstr "Renseignez l'identifiant et le mot de passe INPI dans les paramètres."
+
+#. module: cds_l10n_fr_partner_autofill
+#: model_terms:ir.ui.view,arch_db:cds_l10n_fr_partner_autofill.view_cds_fr_city_proposal_wizard_form
+msgid "Several cities share zip code"
+msgstr "Plusieurs villes partagent le code postal"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_is_ess
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_is_ess
+msgid "Social and solidarity economy (ESS)"
+msgstr "Économie sociale et solidaire (ESS)"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model_terms:ir.ui.view,arch_db:cds_l10n_fr_partner_autofill.cds_l10n_fr_view_partner_form
+msgid "Social economy"
+msgstr "Économie sociale"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_financial__source
+msgid "Source"
+msgstr "Source"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model_terms:ir.ui.view,arch_db:cds_l10n_fr_partner_autofill.cds_l10n_fr_view_partner_form
+msgid "Suggest City"
+msgstr "Suggérer la ville"
+
+#. module: cds_l10n_fr_partner_autofill
+#. odoo-python
+#: code:addons/cds_l10n_fr_partner_autofill/models/res_partner.py:0
+msgid "The French government company API could not be reached: %s"
+msgstr "L'API entreprises de l'État est injoignable : %s"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_financial__turnover
+msgid "Turnover"
+msgstr "Chiffre d'affaires"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_legal_event__family
+msgid "Type"
+msgstr "Type"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.module.module,summary:base.module_cds_l10n_fr_partner_autofill
+msgid ""
+"Type a SIREN or a SIRET: the contact is filled from the French government "
+"open API (free, no key)"
+msgstr ""
+"Saisissez un SIREN ou un SIRET : le contact est rempli depuis l'API ouverte "
+"de l'État (gratuite, sans clé)"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,help:cds_l10n_fr_partner_autofill.field_res_partner__cds_fr_siae_type
+#: model:ir.model.fields,help:cds_l10n_fr_partner_autofill.field_res_users__cds_fr_siae_type
+msgid "Type of inclusion structure, e.g. EA (adapted company)."
+msgstr "Type de structure d'insertion, ex. EA (entreprise adaptée)."
+
+#. module: cds_l10n_fr_partner_autofill
+#. odoo-python
+#: code:addons/cds_l10n_fr_partner_autofill/models/res_partner.py:0
+#: model:ir.actions.server,name:cds_l10n_fr_partner_autofill.action_cds_fr_update_from_sirene
+msgid "Update from SIRENE"
+msgstr "Mettre à jour depuis SIRENE"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,help:cds_l10n_fr_partner_autofill.field_res_partner__cds_logo_source
+#: model:ir.model.fields,help:cds_l10n_fr_partner_autofill.field_res_users__cds_logo_source
+msgid "Web address the logo was taken from."
+msgstr "Adresse web d'où provient le logo."
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_city_proposal_wizard_line__wizard_id
+msgid "Wizard"
+msgstr "Assistant"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_partner_financial__year
+msgid "Year"
+msgstr "Année"
+
+#. module: cds_l10n_fr_partner_autofill
+#: model:ir.model.fields,field_description:cds_l10n_fr_partner_autofill.field_cds_fr_city_proposal_wizard__zip
+msgid "Zip Code"
+msgstr "Code postal"

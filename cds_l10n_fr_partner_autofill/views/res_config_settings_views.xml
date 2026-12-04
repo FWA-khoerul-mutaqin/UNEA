@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cds_l10n_fr_res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.cds.l10n.fr.autofill</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='contacts_setting_container']" position="after">
+                <block title="France - company data" name="cds_fr_company_data">
+                    <setting id="cds_fr_sirene_setting" string="SIRENE autofill"
+                             help="SIREN / SIRET / VAT autofill and company name suggestions from the free government API (no IAP credit for France). City and EPCI from the zip code.">
+                        <div class="text-muted">Always active.</div>
+                    </setting>
+                    <setting id="cds_fr_detailed_setting"
+                             help="France sheet on the contact: legal category, APE, creation date, headcount range, EPCI, collective agreements, social economy, and legal status from the BODACC. Free.">
+                        <field name="cds_fr_detailed_info"/>
+                    </setting>
+                    <setting id="cds_fr_financial_setting" invisible="not cds_fr_detailed_info"
+                             help="Finance section of the France sheet: turnover and net result per year (companies publishing their accounts). Free.">
+                        <field name="cds_fr_financial_data"/>
+                    </setting>
+                    <setting id="cds_fr_inpi_setting"
+                             help="List and download the deeds and annual accounts filed at the INPI. Requires a free account on data.inpi.fr.">
+                        <field name="cds_fr_inpi_documents"/>
+                        <div class="content-group mt-2" invisible="not cds_fr_inpi_documents">
+                            <div class="row">
+                                <label for="cds_fr_inpi_username" class="col-4 o_light_label"/>
+                                <field name="cds_fr_inpi_username"/>
+                            </div>
+                            <div class="row">
+                                <label for="cds_fr_inpi_password" class="col-4 o_light_label"/>
+                                <field name="cds_fr_inpi_password" password="True"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

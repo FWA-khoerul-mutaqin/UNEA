@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cds_l10n_fr_view_partner_form" model="ir.ui.view">
+        <field name="name">res.partner.form.cds.l10n.fr.autofill</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <!-- Identification first: TIN (VAT / SIREN / SIRET) above the address; typing it fills the contact. -->
+            <xpath expr="//span[@name='address_name']" position="before">
+                <xpath expr="//div[@name='identifiers']" position="move"/>
+                <!-- France: TIN, SIRET and SIREN always visible; fill any one of them, the rest is autofilled. -->
+                <field name="l10n_fr_siret" string="SIRET" placeholder="14 digits" invisible="parent_id or (country_id and country_code != 'FR')"/>
+                <field name="l10n_fr_siren" string="SIREN" placeholder="9 digits" invisible="parent_id or (country_id and country_code != 'FR')"/>
+            </xpath>
+            <!-- France: SIRET / SIREN are shown above as plain fields, so hide them from the generic list. -->
+            <xpath expr="//field[@name='additional_identifiers' and starts-with(@widget, 'additional_identifiers_list')]" position="attributes">
+                <attribute name="invisible">not country_id or country_code == 'FR'</attribute>
+            </xpath>
+            <!-- SIREN / SIRET are already displayed by Odoo 20 (company identifiers, l10n_fr_account). -->
+            <xpath expr="//field[@name='vat']" position="after">
+                <button name="action_cds_fr_fill_from_sirene" type="object" class="btn btn-link p-0"
+                        icon="fa-cloud-download" string="Fill from SIRENE" colspan="2"
+                        invisible="not l10n_fr_siren and not l10n_fr_siret"/>
+            </xpath>
+            <!-- City from the zip code (geo.api.gouv.fr), formerly cds_fr_zip_city_geo_api -->
+            <xpath expr="//div[@name='partner_address_country']" position="after">
+                <button name="action_suggest_city_from_zip" type="object" string="Suggest City"
+                        icon="fa-map-marker" class="oe_link p-0"
+                        invisible="not zip or (country_id and country_code != 'FR')"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="France (SIRENE)" name="cds_fr_sirene" invisible="not cds_fr_detailed_enabled or (not l10n_fr_siren and not cds_fr_epci)">
+                    <group>
+                        <group string="Company">
+                            <field name="cds_fr_legal_form"/>
+                            <field name="cds_fr_legal_form_code"/>
+                            <field name="cds_fr_ape_code"/>
+                            <field name="cds_fr_ape_code_naf25"/>
+                            <field name="cds_fr_creation_date"/>
+                            <field name="cds_fr_state"/>
+                            <field name="cds_fr_sirene_error" invisible="not cds_fr_sirene_error"/>
+                            <field name="cds_fr_sirene_to_update" invisible="not cds_fr_sirene_to_update"/>
+                            <field name="cds_logo_source" widget="url" invisible="not cds_logo_source"/>
+                        </group>
+                        <group string="Headcount and territory">
+                            <field name="cds_fr_headcount_range"/>
+                            <field name="cds_fr_headcount_year"/>
+                            <field name="cds_fr_insee_city_code"/>
+                            <field name="cds_fr_epci_name"/>
+                            <field name="cds_fr_epci"/>
+                            <field name="cds_fr_department"/>
+                            <field name="cds_fr_region"/>
+                            <field name="cds_fr_idcc"/>
+                        </group>
+                        <group string="Social economy">
+                            <field name="cds_fr_is_ess"/>
+                            <field name="cds_fr_siae_type"/>
+                            <field name="cds_fr_rna"/>
+                        </group>
+                        <group string="Legal status (BODACC)">
+                            <field name="cds_fr_legal_status"/>
+                            <field name="cds_fr_last_accounts_filing"/>
+                            <button name="action_cds_fr_refresh_legal_status" type="object"
+                                    string="Refresh legal status" icon="fa-refresh"
+                                    class="btn-link p-0" colspan="2"/>
+                            <field name="cds_fr_sirene_date"/>
+                        </group>
+                    </group>
+                    <field name="cds_fr_detailed_enabled" invisible="1"/>
+                    <field name="cds_fr_legal_event_ids" readonly="1">
+                        <list limit="10">
+                            <field name="date"/>
+                            <field name="family"/>
+                            <field name="detail"/>
+                            <field name="url" widget="url" text="BODACC" readonly="1"/>
+                        </list>
+                    </field>
+                    <field name="cds_fr_financial_enabled" invisible="1"/>
+                    <field name="cds_fr_inpi_enabled" invisible="1"/>
+                    <div invisible="not cds_fr_financial_enabled">
+                        <group string="Finance">
+                            <group>
+                                <field name="cds_fr_last_financial_year" options="{'enable_formatting': false}"/>
+                                <field name="cds_fr_last_turnover"/>
+                                <field name="cds_fr_last_net_result"/>
+                            </group>
+                        </group>
+                        <field name="cds_fr_financial_ids" readonly="1">
+                            <list>
+                                <field name="year" options="{'enable_formatting': false}"/>
+                                <field name="turnover" sum="0"/>
+                                <field name="net_result"/>
+                                <field name="currency_id" column_invisible="1"/>
+                                <field name="source" optional="hide"/>
+                            </list>
+                        </field>
+                    </div>
+                    <div invisible="not cds_fr_inpi_enabled">
+                        <separator string="Public documents (INPI)"/>
+                        <button name="action_cds_fr_fetch_inpi_documents" type="object"
+                                string="Fetch INPI documents" icon="fa-download" class="btn-secondary mb-2"/>
+                        <field name="cds_fr_document_ids" readonly="1">
+                            <list limit="20">
+                                <field name="date"/>
+                                <field name="kind"/>
+                                <field name="name"/>
+                                <field name="attachment_id" string="Attachment" optional="show"/>
+                                <button name="action_attach" type="object" string="Attach" icon="fa-paperclip"
+                                        invisible="attachment_id"/>
+                                <button name="action_download" type="object" string="Download" icon="fa-download"/>
+                            </list>
+                        </field>
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

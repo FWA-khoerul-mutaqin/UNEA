@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cds_fr_city_proposal_wizard_form" model="ir.ui.view">
+        <field name="name">cds.fr.city.proposal.wizard.form</field>
+        <field name="model">cds.fr.city.proposal.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Select City">
+                <p>
+                    Several cities share zip code <field name="zip" readonly="1" class="oe_inline"/>.
+                    Pick the right one:
+                </p>
+                <field name="line_ids">
+                    <list create="false" delete="false">
+                        <field name="name" string="City"/>
+                        <field name="insee_code" string="INSEE Code"/>
+                        <field name="epci_name" string="EPCI"/>
+                        <button name="action_select" type="object" string="Select" class="btn-primary"/>
+                    </list>
+                </field>
+                <footer>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

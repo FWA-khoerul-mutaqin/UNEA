@@ -1,0 +1,9 @@
+id,name,model_id/id,group_id/id,operation,domain
+access_cds_fr_city_proposal_wizard,cds.fr.city.proposal.wizard,model_cds_fr_city_proposal_wizard,base.group_user,crud,
+access_cds_fr_city_proposal_wizard_line,cds.fr.city.proposal.wizard.line,model_cds_fr_city_proposal_wizard_line,base.group_user,crud,
+access_cds_fr_partner_financial_user,cds.fr.partner.financial user,model_cds_fr_partner_financial,base.group_user,r,
+access_cds_fr_partner_financial_manager,cds.fr.partner.financial manager,model_cds_fr_partner_financial,base.group_partner_manager,crud,
+access_cds_fr_partner_legal_event_user,cds.fr.partner.legal.event user,model_cds_fr_partner_legal_event,base.group_user,r,
+access_cds_fr_partner_legal_event_manager,cds.fr.partner.legal.event manager,model_cds_fr_partner_legal_event,base.group_partner_manager,crud,
+access_cds_fr_partner_document_user,cds.fr.partner.document user,model_cds_fr_partner_document,base.group_user,r,
+access_cds_fr_partner_document_manager,cds.fr.partner.document manager,model_cds_fr_partner_document,base.group_partner_manager,crud,
