@@ -280,9 +280,6 @@ class ResPartner(models.Model):
                 vals.pop("name", None)
             partner._cds_fr_keep_vat(vals)
             partner._cds_fr_keep_shortname(vals)
-            for addr_field in ("street", "street2", "zip", "city"):
-                if not vals.get(addr_field) and partner[addr_field]:
-                    vals.pop(addr_field, None)
             vals.update(cds_fr_sirene_to_update=False, cds_fr_sirene_error=False)
             partner.write(vals)
         return True
