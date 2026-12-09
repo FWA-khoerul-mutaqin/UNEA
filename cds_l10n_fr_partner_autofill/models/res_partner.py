@@ -196,8 +196,16 @@ class ResPartner(models.Model):
                 raw_addr = raw_addr[:-len(city)].strip(" ,")
             street = raw_addr
 
+        legal_name = result.get("nom_raison_sociale") or result.get("nom_complet")
+        name = legal_name
+        if establishment is not siege:
+            # Secondary establishment: its trading name (sign), not the legal entity name.
+            name = (establishment.get("nom_commercial")
+                    or next((e for e in establishment.get("liste_enseignes") or [] if e), None)
+                    or legal_name)
+
         vals = {
-            "name": result.get("nom_raison_sociale") or result.get("nom_complet"),
+            "name": name,
             "street": street or False,
             "street2": street2 or False,
             "zip": cp or False,
@@ -276,7 +284,9 @@ class ResPartner(models.Model):
             if not result:
                 raise UserError(_("No company found in SIRENE for %s.", identifier))
             vals = self._cds_fr_values_from_result(result, siret=identifier if len(identifier) == 14 else None)
-            if keep_name and partner.name:
+            is_secondary = len(identifier) == 14 and identifier != (result.get("siege") or {}).get("siret")
+            if (keep_name or is_secondary) and partner.name:
+                # An establishment keeps its own name: never renamed after the legal entity.
                 vals.pop("name", None)
             partner._cds_fr_keep_vat(vals)
             partner._cds_fr_keep_shortname(vals)
